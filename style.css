@@ -1,0 +1,119 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body{
+    background-color: #f4f9f4;
+    color: #2d3748;
+    line-height: 1.6;
+}
+.barra{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.logo{
+    font-size: 24px;
+    font-weight: 700;
+    color: darkgreen
+}
+.logo span{
+    color: greenyellow
+}
+.links{
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+.links a{
+    text-decoration: none;
+    font-weight: 500;
+    color: #4a5568;
+}
+.alunos-nav{
+    font-weight: 600;
+    color: #1b4d3e;
+}
+
+.hero{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #1b4d3e 0%, #2c7a5f 100%);
+    color: #ffffff;
+}
+.caixa{
+    max-width: 700px;
+}
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #e2e8f0;
+}
+.botão{
+    display: inline-block;
+    background-color: #ff6b6b;
+    color: white;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    transition: background 0.3s, transform 0.2s;
+}
+.botão:hover {
+    background-color: #ff4747;
+    transform: translateY(-2px);
+}
+.quadrado{
+    padding: 60px 8%;
+    text-align: center;
+}
+.quadrado h2 {
+    font-size: 28px;
+    color: #1b4d3e;
+    margin-bottom: 30px;
+}
+.quadrado-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.quadrado-card {
+    flex: 1;
+    min-width: 250px;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+.quadrado-card h3 {
+    margin-bottom: 10px;
+    color: #1b4d3e;
+}
+.footer {
+    padding: 30px;
+    background-color: #1b4d3e;
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+}
+.turma-footer {
+    color: #a0aec0;
+    margin-top: 5px;
+}
