@@ -7,33 +7,74 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .main { background-color: #F4F9F4; }
-    div[data-testid="stHeader"] { background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-    h1 { color: #1B4D3E; font-family: 'Segoe UI', sans-serif; text-align: left; }
-    p { text-align: left; }
-    .hero-box { background: linear-gradient(135deg, #1b4d3e 0%, #2c7a5f 100%); padding: 40px; border-radius: 10px; color: white; text-align: left; margin-bottom: 30px; }
+    @import url('https://googleapis.com');
+    
+    html, body, [data-testid="stAppViewContainer"] {
+        font-family: 'Inter', sans-serif;
+        background-color: #F8FAFC;
+    }
+    
+    .main { background-color: #F8FAFC; }
+    
+    div[data-testid="stHeader"] { 
+        background-color: #ffffff; 
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); 
+    }
+    
+    h1, h2, h3, h4 { 
+        color: #0F172A; 
+        font-weight: 700;
+    }
+    
+    .hero-box { 
+        background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); 
+        padding: 45px; 
+        border-radius: 16px; 
+        color: white; 
+        text-align: left; 
+        margin-bottom: 35px;
+        box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+    }
+    
+    .hero-box h2 { color: #ffffff; margin-bottom: 10px; }
+    .hero-box p { color: #E2E8F0; font-size: 16px; }
     
     .card-box { 
-        background-color: white; 
-        padding: 20px; 
-        border-radius: 8px; 
-        border: 1px solid #e2e8f0; 
-        min-height: 180px; 
-        text-align: center; 
-        box-shadow: 0 4px 6px rgba(0,0,0,0.02); 
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background-color: #ffffff; 
+        padding: 25px; 
+        border-radius: 16px; 
+        border: 1px solid #E2E8F0; 
+        min-height: 200px; 
+        text-align: left; 
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); 
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .card-box:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        transform: translateY(-4px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        border-color: #CBD5E1;
     }
     
-    .plan-box { background-color: #ffffff; padding: 25px; border-radius: 10px; border: 2px solid #1B4D3E; margin-top: 20px; margin-bottom: 20px; }
+    .card-box h3 { color: #1E3A8A; font-size: 20px; margin-bottom: 12px; }
+    .card-box p { color: #475569; font-size: 14px; line-height: 1.6; }
+    
+    .plan-box { 
+        background-color: #ffffff; 
+        padding: 35px; 
+        border-radius: 16px; 
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        margin-top: 20px; 
+        margin-bottom: 20px; 
+    }
     
     .login-container { 
-        background-color: transparent; 
+        background-color: #ffffff; 
         padding: 40px; 
+        border-radius: 16px;
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
     }
     
     div[data-testid="stForm"] {
@@ -44,27 +85,38 @@ st.markdown(
     }
     
     div[data-testid="stColumn"] { display: flex; align-items: center; }
-    .right-align { justify-content: flex-end; width: 100%; display: flex; gap: 10px; }
+    .right-align { justify-content: flex-end; width: 100%; display: flex; gap: 12px; }
     .left-align { justify-content: flex-start; width: 100%; display: flex; }
     
     button[kind="primary"] { 
-        background-color: #ff4b4b !important; 
+        background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important; 
         color: white !important; 
         border: none !important; 
-        transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+        border-radius: 8px !important;
+        padding: 10px 24px !important;
+        font-weight: 600 !important;
+        transition: all 0.2s ease !important;
+        box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.2) !important;
     }
     button[kind="primary"]:hover {
-        background-color: #e03e3e !important;
-        transform: translateY(-2px) !important;
-        box-shadow: 0 5px 15px rgba(255, 75, 75, 0.3) !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.4) !important;
     }
     
     button[kind="secondary"] {
-        transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+        background-color: #ffffff !important;
+        color: #475569 !important;
+        border: 1px solid #D1D5DB !important;
+        border-radius: 8px !important;
+        padding: 10px 24px !important;
+        font-weight: 500 !important;
+        transition: all 0.2s ease !important;
     }
     button[kind="secondary"]:hover {
-        transform: translateY(-2px) !important;
-        box-shadow: 0 5px 12px rgba(0,0,0,0.05) !important;
+        color: #1E3A8A !important;
+        border-color: #3B82F6 !important;
+        background-color: #F8FAFC !important;
+        transform: translateY(-1px) !important;
     }
     </style>
 """,
@@ -73,12 +125,16 @@ st.markdown(
 
 if "tela" not in st.session_state:
     st.session_state["tela"] = "home"
+if "treino_gerado" not in st.session_state:
+    st.session_state["treino_gerado"] = None
+if "dieta_gerada" not in st.session_state:
+    st.session_state["dieta_gerada"] = None
 
-col_logo, col_vazio, col_login = st.columns([2, 8, 2])
+col_logo, col_vazio, col_login = st.columns(3)
 
 with col_logo:
     st.markdown("<div class='left-align'>", unsafe_allow_html=True)
-    if st.button("NutriFit", key="brand_logo", type="secondary"):
+    if st.button("✨ NutriFit", key="brand_logo", type="secondary"):
         st.session_state["tela"] = "home"
         st.rerun()
     st.markdown("</div>", unsafe_allow_html=True)
@@ -90,35 +146,35 @@ with col_login:
             st.session_state["tela"] = "home"
             st.rerun()
     if st.session_state["tela"] != "login":
-        if st.button("Entrar", key="btn_login", type="primary", use_container_width=True):
+        if st.button("Acessar Conta", key="btn_login", type="primary", use_container_width=True):
             st.session_state["tela"] = "login"
             st.rerun()
     st.markdown("</div>", unsafe_allow_html=True)
 
 if st.session_state["tela"] == "home":
-    st.markdown("<br><br>", unsafe_allow_html=True)
+    st.markdown("<br>", unsafe_allow_html=True)
     st.markdown(
         """
         <div class='hero-box'>
             <h2>🏋️‍♂️ Seu Treino e sua Dieta em Perfeita Sintonia</h2>
-            <p>Utilize nossa Inteligência Artificial para estruturar rotinas alimentares e cronogramas de exercícios otimizados para os seus objetivos físicos.</p>
+            <p>Utilize nossa estrutura inteligente para organizar rotinas alimentares calculadas e cronogramas de exercícios otimizados para os seus objetivos físicos.</p>
         </div>
         """, 
         unsafe_allow_html=True
     )
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown("<div class='card-box'><h3>🍎 Dieta Inteligente</h3><p>Calcule seus macronutrientes e receba sugestões de refeições com base nos seus treinos.</p></div>", unsafe_allow_html=True)
-        if st.button("Faça agora", key="home_btn_dieta", type="secondary", use_container_width=True):
+        st.markdown("<div class='card-box'><h3>🍎 Dieta Inteligente</h3><p>Calcule seus macronutrientes exatos em gramas e receba sugestões estruturadas de refeições baseadas no seu peso corporal.</p></div>", unsafe_allow_html=True)
+        if st.button("Montar Dieta", key="home_btn_dieta", type="secondary", use_container_width=True):
             st.session_state["tela"] = "formulario_dieta"
             st.rerun()
     with col2:
-        st.markdown("<div class='card-box'><h3>💪 Divisão de Treinos</h3><p>Monte uma planilha de exercícios focada em hipertrofia, definição ou resistência.</p></div>", unsafe_allow_html=True)
-        if st.button("Faça agora", key="home_btn_treino", type="secondary", use_container_width=True):
+        st.markdown("<div class='card-box'><h3>💪 Divisão de Treinos</h3><p>Monte uma planilha de exercícios focada em hipertrofia, definição ou ganho de condicionamento e resistência física geral.</p></div>", unsafe_allow_html=True)
+        if st.button("Montar Treino", key="home_btn_treino", type="secondary", use_container_width=True):
             st.session_state["tela"] = "formulario_treino"
             st.rerun()
 
-    st.markdown("<br><br>", unsafe_allow_html=True)
+    st.markdown("<br>", unsafe_allow_html=True)
     col_info1, col_info2, col_info3 = st.columns(3)
     with col_info1:
         st.markdown("<div class='card-box'><h3>📱 Por que usar este app?</h3><p>Centraliza sua rotina fitness calculando automaticamente o balanço perfeito entre o gasto calórico dos treinos e o consumo ideal de nutrientes.</p></div>", unsafe_allow_html=True)
@@ -128,17 +184,17 @@ if st.session_state["tela"] == "home":
         st.markdown("<div class='card-box'><h3>⚡ Importância do Treino</h3><p>Os exercícios estimulam o ganho de massa magra, fortalecem o sistema cardiovascular e aceleram o metabolismo para queimar gordura com eficiência.</p></div>", unsafe_allow_html=True)
 
 elif st.session_state["tela"] == "login":
-    st.markdown("<br><br>", unsafe_allow_html=True)
-    col1, col2, col3 = st.columns([1, 1.2, 1])
+    st.markdown("<br>", unsafe_allow_html=True)
+    col1, col2, col3 = st.columns([1, 1.5, 1])
 
     with col2:
         st.markdown("<div class='login-container'>", unsafe_allow_html=True)
         st.markdown(
-            "<h2 style='text-align: center; color: #1B4D3E; font-size: 28px; font-weight: 700; margin-bottom: 5px;'>👋 Bem-vindo</h2>",
+            "<h2 style='text-align: center; color: #1E3A8A; font-size: 28px; font-weight: 700; margin-bottom: 5px;'>👋 Bem-vindo</h2>",
             unsafe_allow_html=True,
         )
         st.markdown(
-            "<p style='text-align: center; color: #718096; font-size: 14px; margin-bottom: 30px;'>Conecte-se para acessar seu histórico de evolução</p>",
+            "<p style='text-align: center; color: #64748B; font-size: 14px; margin-bottom: 30px;'>Conecte-se para acessar seu histórico de evolução</p>",
             unsafe_allow_html=True,
         )
         with st.form("login_form", clear_on_submit=True):
@@ -160,7 +216,7 @@ elif st.session_state["tela"] == "formulario_dieta":
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown("<div class='plan-box'>", unsafe_allow_html=True)
     st.markdown(
-        "<h3 style='color: #1B4D3E;'>📋 Dados para Montagem da Dieta</h3>",
+        "<h3 style='color: #1E3A8A; margin-bottom: 25px;'>📋 Dados para Cálculo da Dieta</h3>",
         unsafe_allow_html=True,
     )
 
@@ -179,101 +235,100 @@ elif st.session_state["tela"] == "formulario_dieta":
         )
         foco_treino = st.selectbox(
             "Qual a intensidade do seu treino diário?",
-            ["Leve (Caminhadas/Cardio leve)", "Moderado (Musculação 3-4x na semana)", "Intenso (Atleta/Treino pesado diário)"],
+            ["Leve (Caminhadas/Cardio leve)", "Moderado (Musculação 3-4x na semana)", "Intenso (Atleta/Treino pesado)"],
         )
-        horario_treino = st.selectbox(
-            "Em qual período você costuma treinar?",
-            ["Manhã (6h às 12h)", "Tarde (12h às 18h)", "Noite (18h às 22h)"]
-        )
+        enviar_dieta = st.form_submit_button("Calcular Macronutrientes e Dieta", type="primary", use_container_width=True)
 
-        enviar_dados = st.form_submit_button("Gerar Meu Plano Inteligente", type="secondary")
+    if enviar_dieta:
+        calorias_base = peso * 30
+        
+        if "Ganho" in objetivo:
+            calorias_finais = calorias_base + 400
+        g_proteina = peso * 2.2
+        g_gordura = peso * 1.0
+        g_carbo = (calorias_finais - ((g_proteina * 4) + (g_gordura * 9))) / 4
 
-        if enviar_dados:
-            if nome:
-                if "Massa" in objetivo:
-                    calorias = int(peso * 35)
-                    proteinas = int(peso * 2.2)
-                    gorduras = int(peso * 1.0)
-                    carboidratos = int((calorias - (proteinas * 4) - (gorduras * 9)) / 4)
-                    
-                    cafe = "Aveia, banana, leite desnatado e 30g de Whey Protein."
-                    almoco = "Arroz integral, feijão, 150g de peito de frango grelhado e salada verde."
-                    tarde = "Iogurte natural com 15g de castanhas e uma maçã."
-                    pre_treino = "2 fatias de pão de forma com geleia de frutas e 1 xícara de café preto."
-                    jantar = "Purê de batata doce, 150g de patinho moído e legumes cozidos."
-                    ceia = "Abacate amassado com gotas de limão e 4 ovos cozidos (apenas as claras)."
-                    
-                elif "Emagrecimento" in objetivo:
-                    calorias = int(peso * 24)
-                    proteinas = int(peso * 2.4)
-                    gorduras = int(peso * 0.8)
-                    carboidratos = int((calorias - (proteinas * 4) - (gorduras * 9)) / 4)
-                    
-                    cafe = "Omelete de 3 ovos (1 gema), 1 fatia de pão integral e mamão."
-                    almoco = "120g de filé de tilápia, bastante brócolis, repolho e 80g de arroz integral."
-                    tarde = "Mix de oleaginosas (15g de castanhas) e chá verde."
-                    pre_treino = "1 banana picada com 1 colher de sopa de farelo de aveia."
-                    jantar = "Salada de folhas completas, 130g de peito de frango desfiado e azeite de oliva."
-                    ceia = "Chá de camomila e 30g de chocolate 85% cacau."
-                    
-                else:
-                    calorias = int(peso * 30)
-                    proteinas = int(peso * 2.0)
-                    gorduras = int(peso * 0.9)
-                    carboidratos = int((calorias - (proteinas * 4) - (gorduras * 9)) / 4)
-                    
-                    cafe = "Iogurte natural integral, granola sem açúcar e morangos."
-                    almoco = "Arroz branco, feijão, 130g de carne bovina magra e salada variada."
-                    tarde = "1 fatia de bolo integral caseiro e uma xícara de café com leite desnatado."
-                    pre_treino = "Tapioca recheada com 2 ovos mexidos."
-                    jantar = "Macarrão integral com molho de tomate caseiro e 140g de peito de frango."
-                    ceia = "1 taça de gelatina zero açúcar."
+    elif "Emagrecimento" in objetivo:
+        calorias_finais = calorias_base - 500
+        g_proteina = peso * 2.4
+        g_gordura = peso * 0.8
+        g_carbo = (calorias_finais - ((g_proteina * 4) + (g_gordura * 9))) / 4
 
-                st.markdown("---")
-                st.balloons()
-                st.markdown(f"### 🎉 Plano Gerado com Sucesso para {nome}!")
-                st.markdown(f"⏱️ **Horário de treino informado:** {horario_treino}")
-                st.markdown(f"**Meta Calórica Diária Estimada:** {calorias} kcal")
+    else:
+        calorias_finais = calorias_base
+        g_proteina = peso * 2.0
+        g_gordura = peso * 0.9
+        g_carbo = (calorias_finais - ((g_proteina * 4) + (g_gordura * 9))) / 4
 
-                c_macro1, c_macro2, c_macro3 = st.columns(3)
-                with c_macro1:
-                    st.metric(label="Proteínas", value=f"{proteinas}g")
-                with c_macro2:
-                    st.metric(label="Carboidratos", value=f"{carboidratos}g")
-                with c_macro3:
-                    st.metric(label="Gorduras", value=f"{gorduras}g")
+    st.session_state["dieta_gerada"] = {
+        "nome": nome,
+        "calorias": calorias_finais,
+        "objetivo": objetivo,
+        "prot": g_proteina,
+        "carbo": g_carbo,
+        "gord": g_gordura,
+        "peso": peso
+    }
 
-                st.markdown("#### 🍽️ Sugestão de Cardápio:")
-                st.write(f"**Café da Manhã:** {cafe}")
-                st.write(f"**Almoço:** {almoco}")
-                st.write(f"**Café da Tarde:** {tarde}")
-                st.write(f"**Pré-Treino:** {pre_treino}")
-                st.write(f"**Jantar:** {jantar}")
-                st.write(f"**Ceia:** {ceia}")
-            else:
-                st.error("Por favor, preencha o seu nome para gerar o plano.")
-    st.markdown("</div>", unsafe_allow_html=True)
+    if st.session_state["dieta_gerada"] is not None:
+        dados = st.session_state["dieta_gerada"]
+        p = dados["peso"]
+        st.markdown("---")
+        st.success(f"### 🎉 Plano Estruturado com Sucesso para {dados['nome']}!")
+        
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("🔥 Calorias Totais", f"{dados['calorias']:.0f} kcal")
+        c2.metric("🍗 Proteínas", f"{dados['prot']:.0f}g")
+        c3.metric("🍚 Carboidratos", f"{dados['carbo']:.0f}g")
+        c4.metric("🥑 Gorduras", f"{dados['gord']:.0f}g")
+        
+        st.markdown("#### 🍳 Sugestão de Divisão Alimentar Diária com Gramaturas")
+        
+        if "Ganho" in dados["objetivo"]:
+            v_ovos = p * 2.0
+            v_aveia = p * 1.2
+            v_banana = p * 1.5
+            v_arroz = p * 2.5
+            v_frango = p * 2.0
+            v_feijao = p * 1.0
+            v_pao = p * 1.5
+            v_queijo = p * 0.5
+            v_whey = p * 0.4
+            v_batata = p * 2.5
+            v_patinho = p * 2.0
+            v_brocolis = p * 1.0
+            st.info(f"Café da Manhã:\n- {v_ovos:.0f}g de Ovos Inteiros Mexidos\n- {v_aveia:.0f}g de Aveia em Flocos\n- {v_banana:.0f}g de Banana Prata\n\nAlmoço:\n- {v_arroz:.0f}g de Arroz Branco Cozido\n- {v_frango:.0f}g de Filé de Frango Grelhado\n- {v_feijao:.0f}g de Feijão Carioca Cozido\n\nCafé da Tarde / Pré-Treino:\n- {v_pao:.0f}g de Pão Integral\n- {v_queijo:.0f}g de Queijo Branco\n- {v_whey:.0f}g de Whey Protein\n\nJantar:\n- {v_batata:.0f}g de Batata Doce\n- {v_patinho:.0f}g de Patinho Moído\n- {v_brocolis:.0f}g de Brócolis no vapor")
+            
+        elif "Emagrecimento" in dados["objetivo"]:
+            v_ovos = p * 1.5
+            v_aveia = p * 0.7
+            v_morango = p * 1.0
+            v_arroz = p * 1.5
+            v_frango = p * 2.2
+            v_iogurte = p * 1.0
+            v_whey = p * 0.4
+            v_castanha = p * 0.15
+            v_mandioca = p * 1.2
+            v_peixe = p * 2.2
+            v_legumes = p * 1.5
+            st.info(f"Café da Manhã:\n- {v_ovos:.0f}g de Ovos Mexidos\n- {v_aveia:.0f}g de Aveia\n- {v_morango:.0f}g de Morangos\n\nAlmoço:\n- {v_arroz:.0f}g de Arroz Integral\n- {v_frango:.0f}g de Filé de Frango\n\nCafé da Tarde / Pré-Treino:\n- {v_iogurte:.0f}g de Iogurte Desnatado\n- {v_whey:.0f}g de Whey Protein\n- {v_castanha:.0f}g de Castanhas\n\nJantar:\n- {v_mandioca:.0f}g de Mandioca Cozida\n- {v_peixe:.0f}g de Filé de Peixe\n- {v_legumes:.0f}g de Mix de Legumes")
+            
+        else:
+            v_ovos = p * 1.8
+            v_aveia = p * 1.0
+            v_mamao = p * 1.2
+            v_arroz = p * 2.0
+            v_frango = p * 2.0
+            v_feijao = p * 1.0
+            v_pao = p * 1.5
+            v_recheio = p * 0.4
+            v_batata = p * 2.0
+            v_carne = p * 2.0
+            v_vegetais = p * 1.2
+            st.info(f"Café da Manhã:\n- {v_ovos:.0f}g de Ovos Mexidos\n- {v_aveia:.0f}g de Aveia\n- {v_mamao:.0f}g de Mamão\n\nAlmoço:\n- {v_arroz:.0f}g de Arroz\n- {v_frango:.0f}g de Filé de Frango\n- {v_feijao:.0f}g de Feijão\n\nCafé da Tarde / Pré-Treino:\n- {v_pao:.0f}g de Pão Integral\n- {v_recheio:.0f}g de Frango Desfiado\n\nJantar:\n- {v_batata:.0f}g de Batata Cozida\n- {v_carne:.0f}g de Carne Grelhada\n- {v_vegetais:.0f}g de Vegetais")
+            
+    st.markdown("", unsafe_allow_html=True)
 
 elif st.session_state["tela"] == "formulario_treino":
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("<div class='plan-box'>", unsafe_allow_html=True)
-    st.markdown("<h3 style='color: #1B4D3E;'>📋 Dados para Montagem do Treino</h3>", unsafe_allow_html=True)
-    
-    with st.form("treino_form"):
-        nome_treino = st.text_input("Qual é o seu nome?")
-        experiencia = st.radio("Qual seu nível de experiência na musculação?", ["Iniciante", "Intermediário", "Avançado"])
-        dias_disponiveis = st.slider("Quantos dias por semana você pode treinar?", 1, 7, 4)
-        
-        enviar_treino = st.form_submit_button("Gerar Minha Planilha de Treino", type="secondary")
-        
-        if enviar_treino:
-            if nome_treino:
-                st.markdown("---")
-                st.balloons()
-                st.markdown(f"### 🏋️‍♂️ Cronograma de Exercícios de {nome_treino} ({experiencia})")
-                st.info(f"Treino estruturado para uma frequência de {dias_disponiveis} dias na semana.")
-                st.write("• **Treino Principal:** Foco em exercícios multiarticulares (Agachamento, Supino e Levantamento Terra).")
-                st.write("• **Volume de Séries:** 3 a 4 séries de 8 a 12 repetições por exercício, buscando a falha concêntrica.")
-            else:
-                st.error("Por favor, preencha o seu nome para gerar o cronograma.")
-    st.markdown("</div>", unsafe_allow_html=True)
+    st.title("💪 Montagem de Treino")
+    st.write("Formulário de treinos em desenvolvimento...")
